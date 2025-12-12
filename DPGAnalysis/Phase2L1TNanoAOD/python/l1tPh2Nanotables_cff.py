@@ -184,7 +184,7 @@ tkEleTable = cms.EDProducer(
     src = cms.InputTag('l1tLayer2EG','L1CtTkElectron'),
     name = cms.string("L1tkElectron"),
     doc = cms.string("Tk Electrons"),
-    cut = cms.string("pt > 5"),
+    cut = cms.string("pt > 0"),
     # singleton = cms.bool(False), # the number of entries is variable
     variables = cms.PSet(
         tkPhotonTable.variables.clone(),
@@ -487,6 +487,28 @@ barrelExtPuppiCandidateTable = candidateTable.clone(
     name = cms.string("L1BarrelExtPuppi"),
 )
 
+#----------------
+HGCalPfCandidateTable = candidateTable.clone(
+    src = cms.InputTag('l1tLayer1HGCal', 'PF'),
+    name = cms.string("L1HGCalPf"),
+)
+
+HGCalExtPfCandidateTable = candidateTable.clone(
+    src = cms.InputTag('l1tLayer1HGCalExtended', 'PF'),
+    name = cms.string("L1HGCalExtPf"),
+)
+
+HGCalPuppiCandidateTable = candidateTable.clone(
+    src = cms.InputTag('l1tLayer1HGCal', 'Puppi'),
+    name = cms.string("L1HGCalPuppi"),
+)
+
+HGCalExtPuppiCandidateTable = candidateTable.clone(
+    src = cms.InputTag('l1tLayer1HGCalExtended', 'Puppi'),
+    name = cms.string("L1HGCalExtPuppi"),
+)
+
+
 ### SUMS
 
 puppiMetTable = cms.EDProducer(
@@ -652,5 +674,9 @@ p2L1TablesTask = cms.Task(
     barrelExtPfCandidateTable,
     barrelPuppiCandidateTable,
     barrelExtPuppiCandidateTable,
+    HGCalPfCandidateTable,
+    HGCalExtPfCandidateTable,
+    HGCalPuppiCandidateTable,
+    HGCalExtPuppiCandidateTable,
 )
 
